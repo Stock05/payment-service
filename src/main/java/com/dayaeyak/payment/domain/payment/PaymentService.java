@@ -61,11 +61,9 @@ public class PaymentService {
         boolean success = callFakePG(requestDto);
 
         if (success) {
-            // 예약 서비스에 "결제 성공"
             payment.setStatus(PaymentStatus.COMPLETED);
 
         } else {
-            // 예약 서비스에 "결제 실패" 알림
             payment.setStatus(PaymentStatus.FAILED);
         }
 
@@ -74,6 +72,14 @@ public class PaymentService {
 
     private boolean callFakePG(PaymentCreateRequestDto dto) {
         // 실제 PG 연동 대신 시뮬레이션
-        return Math.random() > 0.2;
+        return true;
+    }
+    @Transactional
+    public boolean refundPayment(Long bookingId) {
+        Payment payment = paymentRepository.findByBookingId(bookingId)
+                .orElseThrow(() -> new RuntimeException("해당 예약에 대한 결제 정보가 없습니다: " + bookingId));
+        payment.setStatus(PaymentStatus.CANCELLED);
+
+        return true;
     }
 }

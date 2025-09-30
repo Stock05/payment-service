@@ -49,12 +49,16 @@ public class PaymentController {
         return ApiResponse.success(HttpStatus.OK,"삭제가 완료되었습니다" );
     }
 
-
     @PostMapping("/request")
     public ResponseEntity<ApiResponse<PaymentRequestResponseDto>> requestPayment(
             @RequestBody PaymentCreateRequestDto requestDto
     ){
         return ApiResponse.success(HttpStatus.OK,"결제가 처리 되었습니다.",paymentService.requestPayment(requestDto));
+    }
+
+    @PostMapping("/refund/{bookingId}")
+    public ResponseEntity<ApiResponse<Boolean>> refundPayment(@PathVariable Long bookingId){
+        return ApiResponse.success(HttpStatus.OK, "취소 및 환불 처리가 완료되었습니다.",paymentService.refundPayment(bookingId));
     }
 
 
